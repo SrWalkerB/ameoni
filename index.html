@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AMEONI</title>
+<meta name="description" content="Fuja de um colosso de aço num carro de rally, sob a chuva de uma cidade neon.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AMEONI">
+<meta property="og:description" content="Fuja de um colosso de aço num carro de rally, sob a chuva de uma cidade neon.">
+<meta property="og:image" content="https://srwalkerb.github.io/ameoni/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d18">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c1026'/><path d='M6 27 14 6h4l8 21M10 19h12' fill='none' stroke='%23e6e8ec' stroke-width='4'/><path d='M2 27 30 21v4L2 31z' fill='%23d3121b'/></svg>">
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div id="hud" hidden>
+  <div id="dist"><b>0,00</b><span>km</span><div id="rota" hidden><i></i><b></b><u></u></div></div>
+  <div id="ameaca"><canvas width="320" height="64"></canvas><p><b>---</b><span>m</span><svg id="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 21 12 16.6 4 21Z"/></svg></p><small>Colosso</small></div>
+  <div id="painel">
+    <div id="rpm"></div>
+    <p id="vel"><b>0</b><span>km/h</span></p>
+    <div class="linha"><small>Nitro</small><div id="nitro"></div></div>
+    <div class="linha"><small>Carro</small><div id="vida"></div></div>
+  </div>
+</div>
+<i id="lataria" data-x="cobre"></i>
+<div id="menu" data-tela="carga">
+  <header class="marca"><h1>AMEONI</h1><p lang="ja" aria-hidden="true">雨鬼</p><i class="faixa" role="progressbar" aria-label="Carregando" aria-valuemin="0" aria-valuemax="100"></i></header>
+  <section data-de="carga"><p id="carga">Carregando</p><p id="erro" hidden></p><nav class="lista" hidden><button data-ir="recarrega">Recarregar</button></nav></section>
+  <section data-de="inicio"><p id="recorde"></p><nav class="lista"><button data-ir="foge">Fugir</button><button data-ir="livre">Corrida livre</button><button data-ir="opcoes">Opções</button><button data-ir="controles">Controles</button><button data-ir="colosso">Ver o colosso</button><button data-ir="creditos">Créditos</button></nav></section>
+  <section data-de="pausa"><h2>Pausado</h2><dl id="agora" class="numeros"></dl><nav class="lista"><button data-ir="continua">Continuar</button><button data-ir="corre">Recomeçar</button><button data-ir="opcoes">Opções</button><button data-ir="controles">Controles</button><button data-ir="sai">Sair da corrida</button></nav></section>
+  <section data-de="fim"><p id="motivo"></p><p id="feito"><b></b><span>km</span></p><p id="novo" hidden>Novo recorde</p><div id="regua"><i></i><b></b><span></span></div><dl id="numeros" class="numeros"></dl><nav class="lista"><button data-ir="corre">Correr de novo</button><button data-ir="sai">Menu principal</button></nav></section>
+  <section data-de="opcoes"><h2>Opções</h2><div class="abas"><kbd></kbd><div role="tablist"></div><kbd></kbd></div><div id="campos"></div><nav class="lista curta"><button data-ir="volta">Voltar</button><button data-ir="restaura">Restaurar padrão</button></nav></section>
+  <section data-de="controles"><h2>Controles</h2><table id="mapa"><thead><tr><th></th><th>Teclado e mouse</th><th>Controle</th></tr></thead></table><nav class="lista curta"><button data-ir="volta">Voltar</button></nav></section>
+  <section data-de="creditos"><h2>Créditos</h2><dl class="numeros"><div><dt>Colosso</dt><dd>Created with Hitem3D</dd></div><div><dt>Sons e música</dt><dd>Freesound, domínio público (CC0)</dd></div><div><dt>Motor gráfico</dt><dd>three.js (MIT)</dd></div><div><dt>Letras</dt><dd>Chakra Petch e Dela Gothic One (OFL)</dd></div></dl><nav class="lista curta"><button data-ir="volta">Voltar</button><button data-ir="licencas">Autores e licenças</button></nav></section>
+  <footer id="dicas" aria-hidden="true"></footer>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

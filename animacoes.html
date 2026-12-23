@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AMEONI - Animações do colosso</title>
+<meta name="theme-color" content="#0a0d18">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c1026'/><path d='M6 27 14 6h4l8 21M10 19h12' fill='none' stroke='%23e6e8ec' stroke-width='4'/><path d='M2 27 30 21v4L2 31z' fill='%23d3121b'/></svg>">
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div id="visor" data-carga="0">
+  <header><h1>Colosso</h1><a href="./">Voltar ao jogo</a></header>
+  <nav id="acoes" aria-label="Animações"></nav>
+  <p id="sobre"></p>
+  <div id="barra">
+    <button id="toca" aria-label="Pausar"></button><button id="menos" aria-label="Um quadro para trás">‹</button><button id="mais" aria-label="Um quadro para a frente">›</button>
+    <input id="tempo" type="range" min="0" max="1" step="0.001" value="0" aria-label="Momento da animação"><output id="relogio">0,00 s</output>
+    <div class="grupo" id="ritmo" role="group" aria-label="Velocidade"></div>
+    <div class="grupo" id="vista" role="group" aria-label="Câmera"></div>
+    <div class="grupo" id="luz" role="group" aria-label="Luz"></div>
+  </div>
+  <p id="carregando" role="progressbar"><i></i></p>
+</div>
+<script type="module" src="/src/animacoes.ts"></script>
+</body>
+</html>

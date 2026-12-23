@@ -1,0 +1,8 @@
+node_modules
+dist
+.playwright-mcp
+__pycache__
+tools/blender/preview
+tools/oni/saida
+# 397 MB de malhas brutas do gorila: ficam só na máquina, o jogo usa public/models/oni
+tools/oni/malhas

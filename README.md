@@ -1,8 +1,10 @@
 # AMEONI 雨鬼
 
-**[Jogar no navegador](https://srwalkerb.github.io/ameoni/)**
+## ▶ Jogar agora: [srwalkerb.github.io/ameoni](https://srwalkerb.github.io/ameoni/)
 
-![O carro foge pela cidade em chamas](public/capa.jpg)
+Grátis e direto no navegador, sem instalar nada. Precisa de um PC com placa de vídeo razoável, teclado e mouse.
+
+[![Jogar AMEONI: o carro foge pela cidade em chamas](public/capa.jpg)](https://srwalkerb.github.io/ameoni/)
 
 "Oni da chuva", em japonês. Fuga em alta velocidade num carro de rally retrofuturista, numa cidade neon sob chuva, caçado por um gorila-oni mecânico de 35 metros. Ele surge na sua frente, investe contra o carro, corre atrás de você e dá o bote a poucos metros. Também salta por cima, sobe em prédios para arremessar pedaços da laje, escala as fachadas, tomba torres inteiras na pista e arremessa carros e blocos de concreto.
 

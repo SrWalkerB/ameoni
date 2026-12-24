@@ -1,7 +1,7 @@
 import { clamp, damp, noise1 } from './math.ts';
 import { ROAD, type Track } from './track.ts';
 
-export interface Input { steer: number; gas: number; brake: number; nitro: boolean; hand: boolean }
+export interface Input { steer: number; gas: number; brake: number; nitro: boolean; hand: boolean; /** Volante vindo de um analógico: o polegar já dosa a subida, o filtro não precisa. */ analog?: boolean }
 export const NO_INPUT: Input = { steer: 0, gas: 0, brake: 0, nitro: false, hand: false };
 
 /** Onda que se espalha pelo asfalto a partir de uma pisada do colosso. */
@@ -47,7 +47,7 @@ export class Car {
   }
 
   step(dt: number, inp: Input, track: Track, shocks: Shock[], onWall: (hit: number, side: number) => void) {
-    this.steer = damp(this.steer, inp.steer, inp.steer === 0 ? 9 : 6.5, dt);
+    this.steer = damp(this.steer, inp.steer, inp.analog ? 20 : inp.steer === 0 ? 9 : 6.5, dt);
     this.gas = inp.gas; this.brake = inp.brake;
     this.boosting = inp.nitro && this.nitro > 0.01 && !this.dead;
     this.nitro = clamp(this.nitro + (this.boosting ? -0.26 : 0.028) * dt);

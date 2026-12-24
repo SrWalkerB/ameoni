@@ -45,7 +45,7 @@ npm run preview   # serve a versão final
 | M | liga e desliga a música |
 | Esc ou P | pausa |
 
-Controle (gamepad) também funciona: gatilhos aceleram e freiam, A é o nitro, B o freio de mão, Y olha para trás. O direcional direito gira a câmera, pressioná-lo centraliza e Select troca de câmera.
+Controle (gamepad) também funciona: analógico esquerdo ou cruzeta viram, gatilhos aceleram e freiam, A é o nitro, B o freio de mão, Y olha para trás. O direcional direito gira a câmera, pressioná-lo centraliza e Select troca de câmera.
 
 A câmera nunca vira sozinha, com uma exceção: num salto de rampa ela mostra quem vem atrás. Esse plano para se você mexer no mouse e pode ser desligado em Opções.
 

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Sound } from './audio';
 import { Rig } from './camera';
 import { Hud } from './hud';
+import { lePad } from './pad';
 import { guarda, op } from './opcoes';
 import { NO_INPUT, type Input } from './sim/car';
 import { clamp, damp, lerp, smooth } from './sim/math';
@@ -103,16 +104,17 @@ export class Game {
     this.onEnd?.({ venceu, meta: livre ? 0 : this.world.meta / 1000, melhor, km, recorde: this.best, novo, motivo: why, tempo: this.placar.t, veloz: this.placar.veloz * 3.6, triz: this.world.near, saltos: this.placar.saltos, perto: this.placar.perto });
   }
 
+  /** A última curva veio do controle, não do teclado. */ private noPad = false;
   private input(): Input {
     const k = this.keys, h = (...c: string[]) => c.some(x => k.has(x)); let steer = (h('KeyD', 'ArrowRight') ? 1 : 0) - (h('KeyA', 'ArrowLeft') ? 1 : 0), gas = h('KeyW', 'ArrowUp') ? 1 : 0, brake = h('KeyS', 'ArrowDown') ? 1 : 0, nitro = h('ShiftLeft', 'ShiftRight'), hand = h('Space');
-    const p = navigator.getGamepads?.().find(Boolean); if (p) { const x = p.axes[0] ?? 0; if (Math.abs(x) > .12) steer = x; gas = Math.max(gas, p.buttons[7]?.value ?? 0); brake = Math.max(brake, p.buttons[6]?.value ?? 0); nitro ||= !!p.buttons[0]?.pressed; hand ||= !!p.buttons[1]?.pressed; }
-    return { steer, gas: nitro ? 1 : gas, brake, nitro, hand };
+    const p = lePad(); if (p) { if (p.steer) this.noPad = !p.b[14] && !p.b[15]; else if (steer) this.noPad = false; if (p.steer) steer = p.steer; gas = Math.max(gas, p.gas); brake = Math.max(brake, p.brake); nitro ||= p.b[0]; hand ||= p.b[1]; }
+    return { steer, gas: nitro ? 1 : gas, brake, nitro, hand, analog: !!p && this.noPad };
   }
 
   /** Direcional direito e botões do controle: câmera, pausa e troca de plano. */
   private controle(dt: number) {
-    const p = navigator.getGamepads?.().find(Boolean); if (!p || !this.vivo) { this.botoes = p?.buttons.map(b => b.pressed) ?? []; return; } const x = p.axes[2] ?? 0, y = p.axes[3] ?? 0, m = Math.hypot(x, y), press = (i: number) => !!p.buttons[i]?.pressed && !this.botoes[i];
-    if (m > .14) { const k = ((m - .14) / .86) ** 1.6 / m * 780 * dt; this.rig.gira(x * k, y * k); } if (press(11)) this.rig.centra(); if (press(8)) this.rig.troca(); const pausa = press(9); this.botoes = p.buttons.map(b => b.pressed); if (pausa) this.pause(true);
+    const p = lePad(); if (!p || !this.vivo) { this.botoes = p?.b ?? []; return; } const press = (i: number) => p.b[i] && !this.botoes[i];
+    if (p.olhaX || p.olhaY) this.rig.gira(p.olhaX * 1500 * dt, p.olhaY * 1000 * dt); if (press(11)) this.rig.centra(); if (press(8)) this.rig.troca(); const pausa = press(9); this.botoes = p.b; if (pausa) this.pause(true);
   }
   warm() { for (const m of Object.values(this.col.maps)) for (const t of Object.values(m)) this.pipe.gl.initTexture(t as THREE.Texture); this.frame(1 / 60); this.pipe.gl.compile(this.scene, this.cam); }
   loop = (agora = performance.now()) => {
@@ -308,7 +310,7 @@ export class Game {
       if (a === 0) { P = at(lerp(8.6, 7.4, q), lerp(3.4, 2.2, q), lerp(.8, 1.1, q)); L = at(-10, .2, 4.4); fov = 58; } else if (a === 1) { P = at(-lerp(8.4, 9.6, q), lerp(-3.6, -2.2, q), lerp(2.2, 3.4, q)); L = at(12, 0, 2.4); fov = 62; } else if (a === 2) { P = at(lerp(2.6, 1.2, q), 4.4, .7); L = at(-1.6, 0, 1.0); fov = 52; } else { P = at(-lerp(17, 14, q), lerp(9, 6, q), lerp(11, 8, q)); L = at(26, -2, 1); fov = 60; }
       if (Math.abs((t % 8) - dt / 2) <= dt) this.cut = true; this.camP.copy(P); this.camL.copy(L).sub(P).normalize();
     } else {
-      this.back = this.vivo && (this.keys.has('KeyC') || !!navigator.getGamepads?.().find(Boolean)?.buttons[3]?.pressed); if (this.mode === 'fim') { this.deadT += dt; if (this.rig.parado > 1 && w.venceu < 0) this.rig.passeia(dt); }
+      this.back = this.vivo && (this.keys.has('KeyC') || !!lePad()?.b[3]); if (this.mode === 'fim') { this.deadT += dt; if (this.rig.parado > 1 && w.venceu < 0) this.rig.passeia(dt); }
       this.rig.update({ root, h, psi: c.psi, bend: c.bend * .52, u: c.u, heave: c.heave, boost: c.boosting, steer: c.steer, back: this.back, solto: this.vivo }, dt); this.camP.copy(this.rig.p); this.camL.copy(this.rig.dir); fov = this.rig.fov; this.cut = true; roll = -c.roll * .18; if (fixo) treme = 0;
     }
     const n = (f: number, s: number) => Math.sin(this.time * f + s) * .6 + Math.sin(this.time * f * 2.3 + s * 2) * .4, s = (this.shake * this.shake * .55 + this.shake * .10 + k * k * .010) * treme * 1.4; this.fov = this.cut ? fov : damp(this.fov, fov, 5, dt);

@@ -1,6 +1,7 @@
 import { PLANOS } from './camera';
 import type { Game, Placar } from './jogo';
 import { guarda, op, restaura, type Opcoes } from './opcoes';
+import { lePad } from './pad';
 import { clamp } from './sim/math';
 
 const $ = <T extends HTMLElement>(q: string, em: ParentNode = document) => em.querySelector<T>(q)!;
@@ -140,8 +141,8 @@ export class Menu {
   private anda(d: number) { const L = this.itens(); if (L.length < 2) return; const i = L.indexOf(this.atual!); this.marca(L[i < 0 ? 0 : (i + d + L.length) % L.length]); this.som(); }
 
   private controle(t: number) {
-    const p = navigator.getGamepads?.().find(Boolean); if (!p) return; const B = p.buttons.map(b => b.pressed), aperta = (i: number) => B[i] && !this.botoes[i], eixo = (i: number) => (Math.abs(p.axes[i] ?? 0) > .55 ? Math.sign(p.axes[i]) : 0);
-    const y = (B[13] ? 1 : 0) - (B[12] ? 1 : 0) || eixo(1), x = (B[15] ? 1 : 0) - (B[14] ? 1 : 0) || eixo(0), dir = y ? y * 2 : x, antes = this.botoes;
+    const p = lePad(); if (!p) return; const B = p.b, aperta = (i: number) => B[i] && !this.botoes[i], eixo = (v: number) => (Math.abs(v) > .55 ? Math.sign(v) : 0);
+    const y = (B[13] ? 1 : 0) - (B[12] ? 1 : 0) || eixo(p.eixoY), x = (B[15] ? 1 : 0) - (B[14] ? 1 : 0) || eixo(p.eixoX), dir = y ? y * 2 : x, antes = this.botoes;
     if (this.tela !== 'fora' && this.tela !== 'carga') {
       if (dir || B.some((b, i) => b && !antes[i])) this.usa(true);
       // Start e B também agem na corrida: continua só quando soltar, para o jogo não receber o mesmo toque
